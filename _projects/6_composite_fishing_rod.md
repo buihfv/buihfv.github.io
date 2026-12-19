@@ -3,7 +3,7 @@ layout: page
 title: Analysis for Aramid-Hybrid CFRP Fishing Rod
 description: Swapping the outermost CFRP ply for aramid raises impact energy absorption by 130% and turns brittle fragmentation into ductile deformation.
 img: assets/img/project_fishing_rod.jpg
-importance: 4
+importance: 6
 category: work
 related_publications: false
 ---

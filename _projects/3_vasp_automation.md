@@ -3,7 +3,7 @@ layout: page
 title: Monitoring and Logging Tools for Multi-Server VASP Calculations
 description: Bash tooling that shows who is using which GPU, blocks conflicting submissions, and reports every finished run to Sheets and Telegram.
 img: assets/img/project_vasp_automation.jpg
-importance: 1
+importance: 3
 category: work
 related_publications: false
 ---

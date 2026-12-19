@@ -6,4 +6,4 @@ inline: true
 related_posts: false
 ---
 
-President's Award and Dean's List with Highest Honors (Top 1%) from Sogang University, for the Spring 2026 semester (expected).
+President's Award and Dean's List with Highest Honors (Top 1%) from Sogang University, for the Spring 2026 semester.

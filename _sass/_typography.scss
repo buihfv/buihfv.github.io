@@ -1153,3 +1153,16 @@ footer.sticky-bottom {
     gap: 1rem;
   }
 }
+
+/* ---------- CV: research interests + course grades ---------- */
+
+.cv-page .cv-interest {
+  margin: 0 0 0.25rem;
+  line-height: 1.5;
+}
+
+.cv-page .cv-grade {
+  margin-left: 0.55rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

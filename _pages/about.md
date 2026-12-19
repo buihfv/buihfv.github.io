@@ -32,7 +32,7 @@ social: false # the icon row is rendered inside the masthead instead
 announcements:
   enabled: true
   scrollable: false
-  limit: 4
+  limit: 5
 
 latest_posts:
   enabled: false # no blog on this site

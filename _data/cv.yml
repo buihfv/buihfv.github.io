@@ -13,6 +13,10 @@ cv:
     Sogang University, advised by Prof. Heonjae Jeong.
 
   sections:
+    Research Interests:
+      - "First-principles and machine-learning approaches to **phonon and carrier transport**, defects, and interfaces that limit semiconductor device performance"
+      - "Materials synthesis and experimental validation of computational results"
+
     Education:
       # studyType = 굵은 첫 줄, institution = 둘째 줄, score = 셋째 줄.
       # url을 넣으면 제목이 링크(와인색)가 되므로 검은 글씨로 두려면 url을 쓰지 않는다.
@@ -37,7 +41,7 @@ cv:
         sub: true
         highlights:
           - "Constructed interface structures of Al-, Ga-, Ta-, and Sr+Ta-doped LLZO solid electrolytes with the Li₁₃Si₄ anode and FeF₃ cathode for thermal-battery applications"
-          - "Evaluating the interfacial thermodynamic stability and Li-ion conductivity of each doped LLZO solid electrolyte at these interfaces"
+          - "Compared interfacial energy, work of adhesion, and spreading coefficient across 16 FeF₃/LLZO interfaces, identifying Sr–Ta co-doping as the most favorable; now analyzing redox stability via Bader charges"
 
       - name: Fluoride-Ion Solid Electrolyte Synthesis Toward Inverse-Designed Compositions
         period: "8/2026 – present"
@@ -49,32 +53,48 @@ cv:
         period: "2/2026 – 8/2026"
         sub: true
         highlights:
-          - "Constructed amorphous ZnON (a-ZnON) by replicating the experimental sputtering process, using Gaussian, Packmol, and AIMD simulations with EDS-derived composition data"
+          - "Constructed amorphous ZnON (a-ZnON) by emulating the experimental sputtering and annealing processes, using Gaussian, Packmol, and AIMD simulations with EDS-derived composition data"
           - "Performed hybrid DFT (PBE0) calculations on a-ZnON to obtain accurate electronic structures"
-          - "Identified negative photoconductivity as originating from two coexisting trap channels — N 2p-derived hole localization and low-coordination Zn-derived electron localization — and quantified their trap energies at the valence/conduction band edges"
+          - "Identified that electrons and holes self-trap as polarons at undercoordinated Zn and N–N pair, respectively, in a-ZnON, providing an atomic-scale origin for negative photoconductivity"
 
     In Preparation:
       - title: Origin of Negative Photoconductivity in Amorphous ZnON
         period: "2/2026 – present"
         authors:
-          - W. Lee
-          - W. Choi
-          - H. Yoo
-          - "**Y. Jo**"
-          - M. Heo
-          - and H. Jeong
-        publisher: "Manuscript in preparation (title TBD)"
+          - 'W. Lee<sup>&#42;</sup>'
+          - 'W. Choi<sup>&#42;</sup>'
+          - '**Y. Jo**<sup>+</sup>'
+          - 'M. Heo<sup>+</sup>'
+          - 'H. Yoo<sup>#</sup>'
+          - 'and H. Jeong<sup>#</sup>'
+        summary: "&#42; Co-first authors; + Co-second authors; # Corresponding authors"
+        publisher: "Manuscript in preparation"
 
     Technical Skills:
       - name: Computational Materials Design
-        keywords: "VASP, Gaussian, Pymatgen, ASE, Avogadro"
+        keywords: "VASP, Gaussian, Pymatgen, ASE, Packmol"
       - name: Programming & Systems
         keywords: "Python, C, Linux/Bash, REST APIs"
       - name: Engineering & Design
         keywords: "Arduino, MATLAB, AutoCAD, Autodesk Inventor, 3D Printing"
+      - name: Design of Experiments & Statistics
+        keywords: "DSD, Taguchi Method, Regression Analysis, Response Surface Method"
 
     Technical Projects:
       # name은 _projects/ 문서의 title과 정확히 같아야 자동으로 링크가 걸린다.
+      - name: Multiple Linear Regression Analysis of Concrete Compressive Strength
+        period: "12/2026"
+        highlights:
+          - "Fitted multiple linear regression models to 1,030 concrete mixes (UCI Concrete Compressive Strength dataset), using ANOVA and partial F-tests to choose among nested models with interactions, ending with six main effects and three interactions (Adjusted R² = 0.683)"
+          - "Showed that the contributions of Slag and Fly Ash grow with curing age (Slag 0.071 to 0.191 MPa/kg, Fly Ash −0.008 to 0.670 MPa/kg from 3 to 365 days) and that SP helps mainly in high-water mixes, lowering the RMSE on unseen mixes from 10.9 to 9.8 MPa under a mix-wise train/test split"
+
+      - name: Definitive Screening Design for Stiffness-to-Mass Optimization of Frame–Web Plates
+        period: "10/2026 – 11/2026"
+        highlights:
+          - "Built a 13-run definitive screening design covering six continuous factors of a 3D-printed frame–web plate"
+          - "Measured deflection and mass under identical printing conditions with randomized run order, then fitted regression models by forward stepwise search (with AICc) to identify main and interaction effects"
+          - "Identified rim height and span length as dominant, interacting factors and predicted the in-range optimum (6 mm rim, 130 mm span); applied ridge analysis to direct a follow-up design"
+
       - name: Monitoring and Logging Tools for Multi-Server VASP Calculations
         period: "7/2026 – 9/2026"
         highlights:
@@ -84,7 +104,7 @@ cv:
 
       - name: Computational Pre-Screening for Area-Selective ALD
         period: "3/2026 – 6/2026"
-        summary: "Manufacturing Process — Top 5 report, selected for class presentation"
+        summary: "Manufacturing Process: Top 5 report, selected for class presentation"
         highlights:
           - "Investigated area-selective ALD as a bottom-up alternative to top-down etching, where edge placement errors limit 3D transistor patterning"
           - "Proposed VASP-based pre-screening of substrate–inhibitor pairs to cut experimental time and cost, demonstrated with acetylacetone, which adsorbs on Al₂O₃ but not on SiO₂ (hydroxylated slabs)"
@@ -110,6 +130,7 @@ cv:
           - "Integrated navigation, map, and Korea Meteorological Administration forecast APIs, matching estimated arrival times to hourly forecasts and sampling weather every 5 km along the route on an interactive map"
 
     Coursework:
+      # 성적은 영문 성적서(2026-10-01 발급) 기준. 항목은 "과목명" 또는 {name, grade} 형태.
       - period: "2027 Spring"
         status: "planned"
         courses:
@@ -131,44 +152,52 @@ cv:
 
       - period: "2026 Spring"
         courses:
-          - Manufacturing Process
-          - Automatic Control
-          - Heat Transfer
-          - Refrigeration and Air Conditioning
-          - Introduction to Composite Materials
-          - Research Project II
+          - {name: Manufacturing Process, grade: A+}
+          - {name: Automatic Control, grade: A+}
+          - {name: Heat and Mass Transfer, grade: A+}
+          - {name: Refrigeration and Air Conditioning, grade: A+}
+          - {name: Introduction to Composite Materials, grade: A+}
+          - {name: Research Project II, grade: A+}
 
       - period: "2025 Fall"
         courses:
-          - Engineering Mathematics II
-          - Fluid Mechanics I
-          - Dynamics
-          - Fundamentals of Engineering Materials
-          - Linear Algebra
-          - C Programming Basic
+          - {name: Engineering Mathematics II, grade: A+}
+          - {name: Fluid Mechanics I, grade: A+}
+          - {name: Dynamics, grade: A+}
+          - {name: Fundamentals of Engineering Materials, grade: A+}
+          - {name: Linear Algebra, grade: A+}
+          - {name: C Programming Basic, grade: A+}
 
       - period: "2025 Spring"
         courses:
-          - Engineering Mathematics I
-          - Solid Mechanics
-          - Thermodynamics I
-          - Machine Production Practice
-          - Computer-Aided Design
+          - {name: Engineering Mathematics I, grade: A+}
+          - {name: Solid Mechanics, grade: A0}
+          - {name: Thermodynamics I, grade: A+}
+          - {name: Machine Production Practice, grade: A0}
+          - {name: Computer-Aided Design, grade: A+}
 
       - period: "2024 Fall"
         courses:
-          - Introduction to Engineering Design
-          - General Physics II (+ lab)
-          - Calculus II
+          - {name: Introduction to Engineering Design, grade: A+}
+          - {name: General Physics II (+ lab), grade: A+}
+          - {name: Calculus II, grade: A+}
 
       - period: "2024 Spring"
         courses:
-          - General Chemistry I
-          - Introduction to AI Programming
-          - General Physics I (+ lab) (A0)
-          - Calculus I
+          - {name: General Chemistry I, grade: A+}
+          - {name: Introduction to AI Programming, grade: B+}
+          - {name: General Physics I (+ lab), grade: "A0 / lab A+"}
+          - {name: Calculus I, grade: A+}
 
     Awards & Scholarships:
+      - title: 3rd Place, Mechanical Engineering Research Poster Competition
+        period: "9/2026"
+        awarder: Sogang University
+
+      - title: Next-Generation Engineer (nationwide selection)
+        period: "11/2026"
+        awarder: IPESK, South Korea
+
       - title: President's Award & Dean's List with Highest Honors (Top 1%)
         period: "Spring 2026, Fall 2025"
         awarder: Sogang University
@@ -182,7 +211,7 @@ cv:
         awarder: Samsung Electronics, South Korea
 
       - title: Ilju Academy and Culture Foundation Scholarship
-        period: "8/2025 – 12/2027"
+        period: "8/2025 – 8/2027"
         awarder: Taekwang Group, South Korea
 
       - title: Alumni Association Scholarship

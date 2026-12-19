@@ -7,7 +7,7 @@ nav_order: 4
 ---
 
 {% assign cv = site.data.cv.cv %}
-{% assign order = "Education,Research Experience,Publications,In Preparation,Technical Skills,Technical Projects,Coursework,Awards & Scholarships,Leadership Experience,Teaching & Outreach" | split: "," %}
+{% assign order = "Research Interests,Education,Research Experience,Publications,In Preparation,Technical Skills,Technical Projects,Coursework,Awards & Scholarships,Leadership Experience,Teaching & Outreach" | split: "," %}
 
 <div class="cv-page">
 
@@ -35,10 +35,16 @@ nav_order: 4
 <div class="cv-period">{{ term.period }}{% if term.status %}<span class="cv-status">{{ term.status }}</span>{% endif %}</div>
 <div class="cv-detail">
 <ul class="cv-courses-list">
-{% for c in term.courses %}<li>{{ c }}</li>{% endfor %}
+{% for c in term.courses %}<li>{% if c.name %}{{ c.name }}{% if c.grade %}<span class="cv-grade">{{ c.grade }}</span>{% endif %}{% else %}{{ c }}{% endif %}</li>{% endfor %}
 </ul>
 </div>
 </div>
+{% endfor %}
+
+{% elsif name == "Research Interests" %}
+{% for e in entries %}
+
+<p class="cv-interest">{{ e | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
 {% endfor %}
 
 {% elsif name == "Technical Skills" %}

@@ -3,7 +3,7 @@ layout: page
 title: Weather-Aware Navigation Using Estimated Arrival Times
 description: A C navigation tool that shows the forecast for each point on a route at the time you will actually be there.
 img: assets/img/project_weather_nav.jpg
-importance: 5
+importance: 7
 category: work
 related_publications: false
 ---

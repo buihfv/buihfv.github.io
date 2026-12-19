@@ -3,7 +3,7 @@ layout: page
 title: Design and Fabrication of a Linear-Actuator Camera Tracking Slider
 description: A machined aluminium camera slider with Arduino-controlled actuator motion for repeatable tracking shots.
 img: assets/img/project_camera_slider.jpg
-importance: 6
+importance: 8
 category: work
 related_publications: false
 ---
