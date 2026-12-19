@@ -35,7 +35,7 @@ nav_order: 4
 <div class="cv-period">{{ term.period }}{% if term.status %}<span class="cv-status">{{ term.status }}</span>{% endif %}</div>
 <div class="cv-detail">
 <ul class="cv-courses-list">
-{% for c in term.courses %}<li>{% if c.name %}{{ c.name }}{% if c.grade %}<span class="cv-grade">{{ c.grade }}</span>{% endif %}{% else %}{{ c }}{% endif %}</li>{% endfor %}
+{% for c in term.courses %}<li>{% if c.name %}{{ c.name }}{% if c.grade %}&nbsp;&nbsp;<span class="cv-grade">{{ c.grade }}</span>{% endif %}{% else %}{{ c }}{% endif %}</li>{% endfor %}
 </ul>
 </div>
 </div>

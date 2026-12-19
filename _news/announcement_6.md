@@ -1,6 +1,6 @@
 ---
 layout: post
-date: 2026-09-15 09:00:00+0900
+date: 2026-12-15 09:00:00+0900
 img: assets/img/news_poster.jpg
 inline: true
 related_posts: false

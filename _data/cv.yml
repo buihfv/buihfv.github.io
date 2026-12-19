@@ -85,8 +85,8 @@ cv:
       - name: Multiple Linear Regression Analysis of Concrete Compressive Strength
         period: "12/2026"
         highlights:
-          - "Fitted multiple linear regression models to 1,030 concrete mixes (UCI Concrete Compressive Strength dataset), using ANOVA and partial F-tests to choose among nested models with interactions, ending with six main effects and three interactions (Adjusted R² = 0.683)"
-          - "Showed that the contributions of Slag and Fly Ash grow with curing age (Slag 0.071 to 0.191 MPa/kg, Fly Ash −0.008 to 0.670 MPa/kg from 3 to 365 days) and that SP helps mainly in high-water mixes, lowering the RMSE on unseen mixes from 10.9 to 9.8 MPa under a mix-wise train/test split"
+          - "Fitted multiple linear regression models to 1,030 concrete mixes (UCI Concrete Compressive Strength dataset), using ANOVA and partial F-tests to choose among nested models with interactions, ending with six main effects and three interactions"
+          - "Showed that slag and fly ash contribute far more to strength as concrete cures longer, and that superplasticizer helps mainly in high-water mixes; including these interactions reduced prediction error on unseen mixes from 10.9 to 9.8 MPa"
 
       - name: Definitive Screening Design for Stiffness-to-Mass Optimization of Frame–Web Plates
         period: "10/2026 – 11/2026"
@@ -191,7 +191,7 @@ cv:
 
     Awards & Scholarships:
       - title: 3rd Place, Mechanical Engineering Research Poster Competition
-        period: "9/2026"
+        period: "12/2026"
         awarder: Sogang University
 
       - title: Next-Generation Engineer (nationwide selection)
