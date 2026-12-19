@@ -141,14 +141,13 @@ cv:
           - Semiconductor Engineering
 
       - period: "2026 Fall"
-        status: "ongoing"
         courses:
-          - Design of Experiments and Statistical Analysis
-          - Physical Electronics I
-          - Numerical Analysis
-          - Design Methodology
-          - Mechanical Engineering Laboratory I
-          - Mechatronics
+          - {name: Design of Experiments and Statistical Analysis, grade: A+}
+          - {name: Physical Electronics I, grade: A+}
+          - {name: Numerical Analysis, grade: A+}
+          - {name: Design Methodology, grade: B+}
+          - {name: Mechanical Engineering Laboratory I, grade: A+}
+          - {name: Research Project I, grade: A+}
 
       - period: "2026 Spring"
         courses:
