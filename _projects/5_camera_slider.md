@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Design and Fabrication of a Linear-Actuator Camera Tracking Slider
-description: A machined aluminium camera slider with Arduino-controlled actuator motion for repeatable tracking shots.
+description: A camera slider machined from aluminium and driven by an Arduino-controlled motor, so every tracking shot moves the same way.
 img: assets/img/project_camera_slider.jpg
 importance: 8
 category: work
@@ -12,11 +12,11 @@ related_publications: false
 
 ## Overview
 
-Designed a linear-rail camera slider frame using 3D CAD, built from an aluminium block and bolted joints; selected and mounted a linear actuator motor to drive the camera along the rail; and implemented Arduino-based motor control to regulate actuator speed, direction and reciprocating motion for smooth camera tracking shots.
+Designed and built a camera slider: a camera rides along a rail, pushed by a motor that an Arduino controls. The frame was drawn in 3D CAD and machined from aluminium. The Arduino sets the motor's speed, direction and back-and-forth motion, so the camera moves smoothly and the same way every time.
 
 ## Motivation
 
-A tracking shot needs motion that is slow, even and repeatable, which is what a hand cannot do and a motor can. The course constraint was that the frame had to be machined rather than bought, so every part had to be drawn to a tolerance the shop's tools could actually hold.
+A tracking shot needs slow, steady motion that can be repeated exactly. A hand cannot do that, but a motor can. The course also required the frame to be machined rather than bought, so every part had to be drawn precisely enough for the shop's machines to make it.
 
 ## Approach
 
@@ -24,11 +24,11 @@ A tracking shot needs motion that is slow, even and repeatable, which is what a 
 <div class="media-col">
 <figure>
   <img src="{{ '/assets/img/slider_drawing.jpg' | relative_url }}" alt="Machining drawing of a bracket with its 3D model inset">
-  <figcaption>One of the machined brackets: 3D model, then a dimensioned drawing for the mill.</figcaption>
+  <figcaption>One machined bracket: the 3D model, then the dimensioned drawing used to cut it.</figcaption>
 </figure>
 </div>
 <div class="media-text" markdown="1">
-**Frame.** The slider was modelled in 3D CAD and then broken down into parts that could be produced on the machines available, each one drawn with dimensions and tolerances before anything was cut. The rail, carriage and end blocks were machined from aluminium stock and joined with bolts, so a part could be remade and swapped without rebuilding the assembly.
+**Frame.** The slider was first modelled in 3D CAD. It was then split into parts the available machines could make, and each part got a dimensioned drawing before any cutting. The rail, carriage and end blocks were machined from aluminium and joined with bolts, so one part can be remade and swapped without rebuilding everything.
 </div>
 </div>
 
@@ -36,17 +36,17 @@ A tracking shot needs motion that is slow, even and repeatable, which is what a 
 <div class="media-col">
 <figure>
   <img src="{{ '/assets/img/slider_assembly.jpg' | relative_url }}" alt="Assembled slider on the bench next to the control laptop">
-  <figcaption>Assembled: lead screw, carriage on linear rails, stepper at the far end.</figcaption>
+  <figcaption>The assembled slider: lead screw, carriage on linear rails, stepper motor at the far end.</figcaption>
 </figure>
 <figure>
-  <img src="{{ '/assets/img/slider_arduino.jpg' | relative_url }}" alt="Arduino board wired to a stepper driver and power supply">
-  <figcaption>Arduino Uno driving a stepper driver from a bench supply.</figcaption>
+  <img src="{{ '/assets/img/slider_arduino_wide.jpg' | relative_url }}" alt="Arduino board wired to a stepper driver and power supply">
+  <figcaption>The Arduino Uno wired to the stepper driver, powered from a bench supply.</figcaption>
 </figure>
 </div>
 <div class="media-text" markdown="1">
-**Drive.** A lead screw driven by a stepper motor carries the camera stage along two linear rails. The screw was chosen over a belt because a tracking pass has to be repeatable: the stage returns to the same place for the same step count, and there is no belt stretch to drift over a long take.
+**Drive.** A stepper motor turns a lead screw, which moves the camera stage along two rails. A lead screw was chosen over a belt because a belt stretches and drifts over a long shot, while a screw brings the stage back to the same spot for the same number of motor steps.
 
-**Control.** An Arduino drives the motor through a stepper driver, regulating speed, direction and reciprocating motion, so a pass can be repeated identically: the same traverse at the same rate, as many times as a shot needs.
+**Control.** The Arduino sends commands to the motor through a stepper driver. It sets the speed, direction and back-and-forth motion, so every pass is identical and can be repeated as many times as a shot needs.
 </div>
 </div>
 
@@ -59,20 +59,24 @@ A tracking shot needs motion that is slow, even and repeatable, which is what a 
     <source src="{{ '/assets/video/slider_motion_1.mp4' | relative_url }}" type="video/mp4">
     Your browser does not support embedded video.
   </video>
-  <figcaption>Traverse under Arduino control.</figcaption>
+  <figcaption>One full pass under Arduino control.</figcaption>
 </figure>
 <figure>
   <video controls playsinline preload="metadata" poster="{{ '/assets/img/slider_motion_2_poster.jpg' | relative_url }}">
     <source src="{{ '/assets/video/slider_motion_2.mp4' | relative_url }}" type="video/mp4">
     Your browser does not support embedded video.
   </video>
-  <figcaption>Reciprocating pass, camera mounted.</figcaption>
+  <figcaption>Back-and-forth pass with the camera mounted.</figcaption>
 </figure>
 </div>
 <div class="media-text" markdown="1">
-The finished slider runs a full traverse under Arduino control and reverses at the end of travel without intervention, carrying a phone-sized camera on the stage.
+The finished slider travels its full length under Arduino control and reverses at the end on its own, carrying a phone as the camera.
+</div>
+</div>
 
-<div class="media-pair" style="margin-top:1rem;">
+<div class="media-row media-wide">
+<div class="media-col">
+<div class="media-pair">
 <figure>
   <img src="{{ '/assets/img/slider_camera_mount.jpg' | relative_url }}" alt="Camera mounted on the slider carriage">
   <figcaption>Camera on the carriage.</figcaption>
@@ -82,15 +86,16 @@ The finished slider runs a full traverse under Arduino control and reverses at t
   <figcaption>Full setup, ready for a pass.</figcaption>
 </figure>
 </div>
-
-TODO: travel length, payload capacity, traverse speed, or repeatability if any of these were measured.
+</div>
+<div class="media-text" markdown="1">
+The phone sits on the carriage, and the Arduino is connected to a laptop for control.
 </div>
 </div>
 
 ## Impacts
 
-- Took a part from 3D model to dimensioned drawing to a machined piece that fits the assembly, which is where CAD stops being drawing and starts being manufacturing.
-- Mechanism, electronics and control had to agree: a screw pitch, a step angle and a delay in the sketch are one setting expressed three ways.
+- Took a part from 3D model to dimensioned drawing to a machined piece that fits the assembly. This is where CAD stops being a drawing and becomes manufacturing.
+- Mechanism, electronics and code had to agree: the screw pitch, the motor's step angle and the delay in the Arduino code are one setting expressed three ways.
 
 ## Skills
 

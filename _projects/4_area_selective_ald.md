@@ -12,7 +12,7 @@ related_publications: false
 
 ## Overview
 
-Investigated area-selective ALD as a bottom-up alternative to top-down etching, where edge placement errors limit 3D transistor patterning, and proposed VASP-based pre-screening of substrate–inhibitor pairs to cut experimental time and cost. The approach is demonstrated with acetylacetone (Hacac), which adsorbs on Al₂O₃ but not on SiO₂ for hydroxylated slabs.
+Studied area-selective ALD (AS-ALD), a way to form patterns by depositing only where wanted instead of etching afterwards, which avoids the edge-placement errors that limit etching of 3D transistors. Proposed using VASP calculations to screen substrate–inhibitor pairs before any experiment, to save time and cost. As a test case, acetylacetone (Hacac) sticks to hydroxylated Al₂O₃ but not to hydroxylated SiO₂.
 
 ## Motivation
 
@@ -24,7 +24,7 @@ Investigated area-selective ALD as a bottom-up alternative to top-down etching, 
 </figure>
 </div>
 <div class="media-text" markdown="1">
-As transistors moved from planar to FinFET to GAAFET, the dielectric has to coat every face of a narrow three-dimensional channel to a thickness of one to five nanometres. PVD cannot reach a sidewall. It deposits line-of-sight, so step coverage degrades exactly where the structure is tallest and the fill voids. CVD reaches further but needs temperatures above 700 °C and damages the device.
+As transistors moved from flat (planar) to FinFET to GAAFET designs, a thin insulating layer, one to five nanometres thick, has to coat every face of a narrow 3D channel. PVD cannot coat sidewalls because it deposits in a straight line, so coverage gets worse where the structure is tallest and the fill leaves voids. CVD reaches further but needs temperatures above 700 °C, which damages the device.
 </div>
 </div>
 
@@ -40,9 +40,9 @@ As transistors moved from planar to FinFET to GAAFET, the dielectric has to coat
 </figure>
 </div>
 <div class="media-text" markdown="1">
-ALD solves both. Each half-cycle is a self-limiting surface reaction: the precursor saturates the surface and then stops, so thickness is set by the number of cycles rather than by flux, and coverage is perfect on any geometry the gas can reach.
+ALD fixes both. Each half-cycle is a self-limiting surface reaction: the precursor covers the surface and then stops. Thickness is set by the number of cycles, and coverage is perfect on any shape the gas can reach.
 
-What ALD does not solve is patterning. It deposits everywhere, so anything unwanted has to be etched away afterwards, and on a complex 3D structure that etch is where edge placement error creeps in. In the comparison it is the one row where ALD is still top-down.
+What ALD does not fix is patterning. It deposits everywhere, so unwanted material has to be etched away afterwards, and on a complex 3D structure that etch is where edge-placement error appears. In the comparison it is the one row where ALD is still top-down.
 </div>
 </div>
 
@@ -58,11 +58,9 @@ What ALD does not solve is patterning. It deposits everywhere, so anything unwan
 </figure>
 </div>
 <div class="media-text" markdown="1">
-Area-selective ALD removes the etch step instead of improving it. An inhibitor is pre-coated on the regions that must stay bare, so the precursor can only adsorb where there is no inhibitor, and the pattern comes out of the deposition itself.
+Area-selective ALD removes the etch step instead of improving it. An inhibitor is coated first on the regions that must stay bare, so the precursor can only stick where there is no inhibitor, and the pattern forms during the deposition itself.
 
-
-
-That moves the whole problem into chemistry. Selectivity depends on the particular combination of substrate, inhibitor and precursor, and there are dozens of plausible combinations. Some work; others fail through inhibitor penetration, decomposition, or overgrowth on the surface that was supposed to stay clean. Validating each one experimentally is exactly the time and cost that AS-ALD was meant to save.
+This turns the problem into chemistry. Selectivity depends on the combination of substrate, inhibitor and precursor, and there are dozens of plausible combinations. Some work; others fail because the inhibitor lets the precursor through, breaks down, or the unwanted surface still grows. Testing each one in the lab costs exactly the time and money AS-ALD was meant to save.
 </div>
 </div>
 
@@ -76,16 +74,15 @@ That moves the whole problem into chemistry. Selectivity depends on the particul
 </figure>
 </div>
 <div class="media-text" markdown="1">
-The proposal is to put DFT upstream of the chamber: compute the adsorption energy of an inhibitor on each candidate substrate first, and send only the pairs that already show a selectivity contrast to experiment.
+The proposal is to run DFT calculations before the lab work: compute how strongly an inhibitor binds to each candidate surface, and send only the pairs that already show a clear difference to experiment.
 
-Adsorption energy is the quantity that decides it:
+The quantity that decides it is the adsorption energy:
 
 $$E_{\text{ads}} = E_{\text{total}} - (E_{\text{surface}} + E_{\text{molecule}})$$
 
-A large negative value means the molecule binds strongly and spontaneously;
-a positive value means it does not stick at all.
+A large negative value means the molecule binds strongly; a positive value means it does not stick.
 
-I built hydroxylated Al₂O₃ and SiO₂ slabs, placed acetylacetone on each, and relaxed the structures in VASP.
+Slabs of hydroxylated Al₂O₃ and SiO₂ were built, acetylacetone was placed on each, and the structures were relaxed in VASP.
 </div>
 </div>
 
@@ -100,9 +97,7 @@ I built hydroxylated Al₂O₃ and SiO₂ slabs, placed acetylacetone on each, a
 </figure>
 <figure>
   <img src="{{ '/assets/img/ald_sio2_hacac.jpg' | relative_url }}" alt="Hacac above a hydroxylated SiO2 slab">
-  <figcaption>
-  
-  SiO₂ : E<sub>ads</sub> = +0.1 eV</figcaption>
+  <figcaption>SiO₂ : E<sub>ads</sub> = +0.1 eV</figcaption>
 </figure>
 </div>
 </div>
@@ -113,15 +108,15 @@ I built hydroxylated Al₂O₃ and SiO₂ slabs, placed acetylacetone on each, a
 | SiO₂ (hydroxylated)  | **+0.1 eV**              | inhibitor does not adsorb, precursor is free to deposit |
 | Al₂O₃ (hydroxylated) | **−2.3 eV**              | inhibitor binds strongly, precursor is blocked          |
 
-That is precisely the contrast area-selective ALD needs, and the mechanism behind it is acid–base. Hacac is acidic, carrying an –OH group. The SiO₂ surface is also acidic, dense with –OH: acid meeting acid gives electrostatic repulsion and a weak interaction, and the relaxed molecule stays clear of the slab. Al₂O₃ has fewer surface hydroxyls and behaves as a Lewis base, so the acidic proton of Hacac forms a strong hydrogen bond with it and the molecule locks onto the surface.
+That is exactly the contrast area-selective ALD needs, and the reason is acid–base chemistry. Hacac is acidic because of its –OH group. The SiO₂ surface is also acidic and covered in –OH, so acid meets acid and they repel: the molecule stays away from the surface. Al₂O₃ has fewer surface –OH groups and acts as a Lewis base (an electron donor), so the acidic hydrogen of Hacac forms a strong hydrogen bond and the molecule locks onto the surface.
 </div>
 </div>
 
 ## Impacts
 
-- Selectivity for this pair was established computationally, without any experiment.
-- The same two-slab calculation generalises: any substrate–inhibitor pair can be ranked this way, which turns a combinatorial experimental search into a short list.
-- Frames DFT as a process-engineering tool rather than an academic one. The screening pays for itself in chamber time.
+- Selectivity for this pair was found by calculation alone, without any experiment.
+- The same two-slab calculation works for any substrate–inhibitor pair, so a long list of experiments becomes a short list.
+- Shows DFT can work as a process-engineering tool: the screening saves chamber time.
 
 ## Skills
 

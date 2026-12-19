@@ -12,7 +12,7 @@ related_publications: false
 
 ## Overview
 
-Built a C navigation tool that estimates when a driver will reach each point on a route and shows the weather forecast for that point at that time, rather than a single snapshot at departure. It integrates navigation, map and Korea Meteorological Administration forecast APIs, matching estimated arrival times to hourly forecasts and sampling weather every 5 km along the route on an interactive map.
+Built a navigation tool in C that estimates when a driver will reach each point on a route and shows the weather forecast for that point at that time, instead of one snapshot at departure. It combines navigation, map and Korea Meteorological Administration (KMA) forecast APIs, matches estimated arrival times to hourly forecasts, and marks the weather every 5 km along the route on an interactive map.
 
 ## Motivation
 
@@ -24,9 +24,9 @@ Built a C navigation tool that estimates when a driver will reach each point on 
 </figure>
 </div>
 <div class="media-text" markdown="1">
-Every navigation app answers the wrong question about weather. It shows the forecast where you are now, or where you are going, as a single snapshot taken at departure.
+Navigation apps show the forecast only where you are now or where you are going, as a single snapshot taken at departure.
 
-What actually matters on a long drive is different: the rain you will meet at the mountain pass two hours from now. That is a query indexed by _position and time together_, and no consumer app joins the two.
+On a long drive, what matters is different: the rain you will meet at the mountain pass two hours from now. That depends on position and time together, and no consumer app combines the two.
 
 The gap is sharpest for anyone whose vehicle has no roof, which is where the idea came from.
 </div>
@@ -52,10 +52,10 @@ origin / destination  address → coords    route geometry      per-point,      
 input                                     and travel time     per-time forecast   output
 ```
 
-- **Geocoding.** `Kakao_local.h` turns the typed origin and destination into coordinates.
-- **Route.** `Kakao_mobility.h` returns the route geometry and travel time.
-- **Arrival-time estimation.** Travel time is distributed along the route by distance ratio and linearly interpolated, so any point on the path gets an estimated arrival time. If 10 km takes 100 minutes, the 3 km mark is reached at roughly 30 minutes.
-- **Route compression and sampling.** The raw route carries far more vertices than the forecast grid can resolve, so the path is compressed and sampled every 5 km: enough to catch a weather front, few enough to stay inside API limits.
+- **Geocoding.** `Kakao_local.h` turns the typed start and destination into coordinates.
+- **Route.** `Kakao_mobility.h` returns the route shape and total travel time.
+- **Arrival time.** The travel time is spread along the route in proportion to distance, so any point gets an estimated arrival time. If 10 km takes 100 minutes, the 3 km mark is reached after about 30 minutes.
+- **Sampling.** The raw route has far more points than the forecast grid can use, so it is simplified and sampled every 5 km: enough to catch a weather front, few enough to stay within API limits.
 </div>
 </div>
 
@@ -63,13 +63,13 @@ input                                     and travel time     per-time forecast 
 <div class="media-col">
 <figure>
   <img src="{{ '/assets/img/nav_grid_map.jpg' | relative_url }}" alt="KMA nationwide forecast grid">
-  <figcaption>KMA publishes on its own Lambert conformal grid, not in latitude/longitude.</figcaption>
+  <figcaption>KMA publishes on its own map grid, not in latitude and longitude.</figcaption>
 </figure>
 </div>
 <div class="media-text" markdown="1">
-- **Coordinate conversion.** Each sample point is converted from WGS84 to the agency's grid before querying, since the forecast is indexed by grid cell rather than by coordinate.
-- **Forecast matching.** `Kma_ultra.h` requests the hourly forecast for each grid cell and picks the hour matching that point's estimated arrival time, not the hour of departure.
-- **Output.** The result is written as an interactive HTML map with the per-waypoint forecast attached.
+- **Coordinate conversion.** Forecasts are organised by grid cell, not by latitude and longitude, so each sample point is converted to KMA's grid before querying.
+- **Forecast matching.** `Kma_ultra.h` gets the hourly forecast for each grid cell and picks the hour that matches the point's estimated arrival time, not the departure time.
+- **Output.** The result is written as an interactive HTML map with the forecast attached to each waypoint.
 </div>
 </div>
 
@@ -90,16 +90,16 @@ input                                     and travel time     per-time forecast 
 </figure>
 </div>
 <div class="media-text" markdown="1">
-- End-to-end working tool: type two place names, get a map whose every 5 km carries the forecast for the moment you arrive there.
-- Two unrelated public APIs joined on both the spatial and the temporal axis, in C, with no libraries doing the joining.
-- The output is a plain HTML file, so the result opens in any browser with no runtime beyond the program that wrote it.
+- A working end-to-end tool: type two place names and get a map where every 5 km shows the forecast for the moment you arrive.
+- Two unrelated public APIs combined by both place and time, written in C without helper libraries for the joining.
+- The output is a plain HTML file that opens in any browser.
 </div>
 </div>
 
 ## Impacts
 
-- The whole project is a data-integration problem wearing a navigation costume. Extracting, parsing and reconciling two raw external feeds with different coordinate systems and different time resolutions is the part that transfers to research work.
-- Written in C without the convenience of a data-frame library, which forced the parsing and memory handling to be explicit.
+- The project is really a data-integration problem. Collecting, parsing and reconciling two raw external data sources with different coordinate systems and time steps is the part that carries over to research work.
+- Writing it in C, without a data-frame library, made the parsing and memory handling explicit.
 
 ## Skills
 

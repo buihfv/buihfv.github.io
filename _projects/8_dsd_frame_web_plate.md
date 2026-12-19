@@ -12,7 +12,7 @@ related_publications: false
 
 ## Overview
 
-A 13-run definitive screening design (DSD) on a 3D-printed frame–web plate, built to find which of six geometric factors control deflection relative to mass. Forward stepwise regression (AICc) selected two dominant factors, rim height and span length, and a strong interaction between them: a tall enough rim removes the penalty of a longer span. The best design inside the tested range is a 6 mm rim with a 130 mm span. Because that optimum sits on the edge of the design space, a follow-up 9-run DSD centred on it was designed, using a ridge-analysis path to set the direction.
+A 13-run definitive screening design (DSD) on a 3D-printed frame–web plate, to find which of six shape factors control how much the plate bends relative to its weight. Regression picked two main factors, rim height and span length, and an interaction between them: a tall enough rim cancels the penalty of a longer span. The best design inside the tested range is a 6 mm rim with a 130 mm span. Because that optimum sits at the edge of the tested range, a follow-up 9-run design centred on it was planned, with its direction set by a ridge analysis. It has not been printed yet.
 
 ## Motivation
 
@@ -111,9 +111,9 @@ For six factors the DSD has 13 runs: six mirrored (fold-over) pairs plus one cen
 
 ## Modelling
 
-Forward stepwise regression on y, selecting terms by AICc (n = 13). Candidates were added main effects first, then interactions and squares under strong heredity, then weak heredity; at each step the candidate most correlated with the residual was tried, kept if AICc fell and otherwise the stage ended.
+A stepwise regression added terms one at a time, using AICc (a score that rewards a good fit but penalizes extra terms) to decide whether each one earns its place. With only 13 runs, this keeps the model small. Main effects were tried first, then interactions and squares.
 
-AICc fell from 24.97 (constant only) to 21.76 with x₁, to 18.68 with x₅, and to 14.55 with the interaction x₁x₅. The next candidates, x₂, x₁² and x₄x₅, each raised AICc and were rejected. The final model is
+AICc fell from 24.97 (constant only) to 21.76 with rim height x₁, to 18.68 with span length x₅, and to 14.55 with the interaction x₁x₅. The next candidates, x₂, x₁² and x₄x₅, each raised AICc and were rejected. The final model is
 
 **ŷ = 2.114 − 1.659 x₁ + 1.356 x₅ − 1.296 x₁x₅**
 
@@ -121,11 +121,11 @@ and explains about 80% of the variation in y (SSE 14.6 of 74.0).
 
 The interaction is the main finding. The slope of y with respect to span length is 1.356 − 1.296 x₁, which is **2.65 with a 2 mm rim and 0.06 with a 6 mm rim**: a tall rim absorbs the extra deflection that a longer span would otherwise cause. A main-effects-only analysis would have missed this.
 
-Because a DSD is only partially aliased among second-order terms, the x₁x₅ coefficient can carry some contribution from unselected interactions (correlation at most 0.5 with each of them), and there is no fully confounded pair.
+A DSD cannot separate second-order terms perfectly, so the x₁x₅ coefficient may include small contributions from interactions that were not selected (correlation at most 0.5 with each), but no two terms are completely confounded.
 
 ## Optimization
 
-The fitted surface is a saddle (the quadratic part has eigenvalues of ±0.648), and its stationary point, (x₁, x₅) = (1.05, −1.28), lies outside the design space. With only the x₁x₅ term in the quadratic part, the minimum inside the range must be at a corner:
+The fitted surface is shaped like a saddle (eigenvalues of ±0.648), and its flat point, (x₁, x₅) = (1.05, −1.28), lies outside the tested range. So the lowest value inside the range must sit at a corner:
 
 | x₁ (rim height) | x₅ (span length) | Predicted y |
 |---|---|---|
@@ -136,7 +136,7 @@ The fitted surface is a saddle (the quadratic part has eigenvalues of ±0.648), 
 
 The best in-range design is therefore a **6 mm rim and a 130 mm span**. That corner is the same setting as run 2, the best measured plate, which gave 0.244 mm·g against the 0.396 predicted.
 
-Since the optimum lies on the boundary, ridge analysis was used to choose where to look next. The ridge path moves mainly along x₁ and reaches the x₁ = +1 boundary at radius 1, beyond which the model predicts negative y, which is not physical. The model is therefore used for direction only. The follow-up is a 9-run DSD in the two active factors, centred on (6 mm, 130 mm) with the same steps of ±2 mm and ±20 mm, and the other four factors fixed at their centre values. It has not been printed yet.
+Since the optimum lies on the boundary, ridge analysis (tracing the best predicted path as you move away from the centre) was used to choose where to look next. The path moves mainly along x₁ and reaches the x₁ = +1 boundary at radius 1. Beyond that the model predicts negative y, which is not physical, so the model is used for direction only. The follow-up is a 9-run DSD in the two active factors, centred on (6 mm, 130 mm) with the same steps (±2 mm and ±20 mm) and the other four factors held at their centre values. It has not been printed yet.
 
 ## Findings and limitations
 
@@ -148,4 +148,4 @@ Since the optimum lies on the boundary, ridge analysis was used to choose where 
 
 ## Skills
 
-Design of experiments (definitive screening designs, fold-over structure, partial aliasing) · regression with AICc and heredity rules · response-surface and ridge analysis · Python (design generation, parametric STL modelling with trimesh and shapely) · 3D printing and precision measurement
+Design of experiments (definitive screening designs) · regression and model selection (AICc) · response-surface and ridge analysis · Python (design generation, parametric STL modelling) · 3D printing and precision measurement

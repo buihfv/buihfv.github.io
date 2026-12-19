@@ -12,13 +12,13 @@ related_publications: false
 
 ## Overview
 
-A Bash resource monitor reporting per-GPU utilization and per-user job allocation on a shared Linux server, job launchers that check GPU and core availability and flag conflicts before a VASP run starts, and automated result logging that parses VASP output for convergence, energy and run settings and pushes it to Google Sheets and Telegram over REST APIs, across three compute servers.
+Built Bash tools for shared GPU servers: a monitor that shows who is using which GPU, launchers that check for free GPUs and CPU cores and flag conflicts before a VASP run starts, and an automatic log that reads each finished run (converged or not, energy, settings) and sends it to Google Sheets and Telegram. The tools run across three compute servers.
 
 ## Motivation
 
 The group's calculations run on servers, one of them a shared external GPU server with no scheduler in front of it. That left two blind spots at opposite ends of a job's life.
 
-Before submitting, there was no way to see whether the GPUs were already saturated or by whom. `nvidia-smi` reports processes, not people, so a PID told you nothing about whose calculation it belonged to. Members submitted into a full machine, everyone's jobs slowed down, and the cause was invisible.
+Before submitting, there was no way to see whether the GPUs were already saturated or by whom. The usual tool, `nvidia-smi`, lists processes but not their owners, so there was no way to tell whose calculation was using a GPU. Members submitted into a full machine, everyone's jobs slowed down, and the cause was invisible.
 
 After a run, the outcome sat in a directory nobody was watching. A job that had died at step three looked exactly like one still working, and a converged result months later carried no record of the settings that produced it.
 
@@ -32,13 +32,13 @@ After a run, the outcome sat in a directory nobody was watching. A job that had 
 </figure>
 <figure>
   <img src="{{ '/assets/img/vasp_cpu_status.jpg' | relative_url }}" alt="CPU availability section of the same report">
-  <figcaption>The same pass reports free cpu cores and every running calculation grouped by user and directory.</figcaption>
+  <figcaption>The same report for CPUs: free cores and what is running on them.</figcaption>
 </figure>
 </div>
 <div class="media-text" markdown="1">
-**`resource_status`: turning PIDs into people.** For each compute process the script resolves `/proc/<pid>/cwd`, extracts the owning user from the path, and groups every allocation by user and by calculation directory. The output is per-GPU utilization and free memory with an OK/insufficient flag against a 15 GB threshold, then a per-user breakdown showing which GPUs each calculation holds.
+**`resource_status`: showing who owns each job.** The script finds each GPU process's working directory, reads the owner from the path, and groups every job by user and calculation directory. The output lists each GPU's load and free memory (flagged OK or insufficient against a 15 GB threshold), then shows which GPUs each user's calculation is holding.
 
-The script also covers CPU occupancy, and prints the safe way to stop a job: identify the parent PID through `/proc/<pid>/cmd` and kill that, never a pattern match, which on a shared machine would take down other people's runs along with your own. (I killed everyone's calculations...It was my big mistake in 2026)
+It also reports CPU usage and prints the safe way to stop a job: find the parent process and kill that, never a name match, which on a shared machine can kill other people's runs along with your own. (I killed everyone's calculations...It was my big mistake in 2026)
 </div>
 </div>
 
@@ -50,11 +50,11 @@ The script also covers CPU occupancy, and prints the safe way to stop a job: ide
 </figure>
 </div>
 <div class="media-text" markdown="1">
-**`gpu_submit` / `cpu_submit`: refusing a bad submission.** The launchers pick free GPUs automatically (or accept an explicit `-gpu 3 4` list), reconcile the requested rank count with the number of GPUs actually assigned, handle the `CUDA_VISIBLE_DEVICES` mapping, and invoke the right VASP binary (`vasp_std`, `vasp_gam` or `vasp_ncl`). A submission that would collide with a running job is flagged before it starts rather than discovered afterwards.
+**`gpu_submit` / `cpu_submit`: stopping a bad submission.** The launchers pick free GPUs automatically (or take an explicit list such as `-gpu 3 4`), match the number of processes to the GPUs actually assigned, and start the right VASP version (`vasp_std`, `vasp_gam` or `vasp_ncl`). A submission that would collide with a running job is flagged before it starts, not discovered afterwards.
 </div>
 </div>
 
-**`vasp_notify.sh`: reading the outcome out of OUTCAR.** Parses convergence (`reached required accuracy`), clean versus abnormal termination, elapsed time, ionic steps completed against `NSW`, and the final maximum force computed directly from the `TOTAL-FORCE` table, so it works regardless of `IBRION`, alongside the settings from `INCAR` and `KPOINTS`. Results go to a Google Sheets log via Apps Script and a Telegram message for the immediate alert.
+**`vasp_notify.sh`: reading the result of a run.** After each run it checks whether the calculation converged, whether it ended normally, how long it took, how many ionic steps it finished, and the final largest force, along with the key input settings. The results go to a Google Sheets log, and a Telegram message sends an alert right away.
 
 ## Results & visualization
 
@@ -62,7 +62,7 @@ The script also covers CPU occupancy, and prints the safe way to stop a job: ide
 <div class="media-col">
 <figure>
   <img src="{{ '/assets/img/vasp_run_log.jpg' | relative_url }}" alt="Google Sheets log of finished VASP runs">
-  <figcaption>Every finished run lands here: start and end time, path, convergence, energy, cut-off, k-points, and ENCUT...</figcaption>
+  <figcaption>Every finished run lands here: start and end time, path, convergence, energy and input settings.</figcaption>
 </figure>
 </div>
 <div class="media-text" markdown="1">
